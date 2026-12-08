@@ -74,5 +74,13 @@ class QdrantService:
             points_selector=Filter(must=[FieldCondition(key="document_id", match=MatchValue(value=str(document_id)))]),
         )
 
+    def delete_by_user_id(self, user_id: uuid.UUID) -> None:
+        from qdrant_client.models import FieldCondition, Filter, MatchValue
+
+        self.client.delete(
+            collection_name=self.collection_name,
+            points_selector=Filter(must=[FieldCondition(key="user_id", match=MatchValue(value=str(user_id)))]),
+        )
+
 
 qdrant_service = QdrantService()
