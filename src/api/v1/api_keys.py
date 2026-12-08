@@ -1,5 +1,6 @@
 import secrets
 import string
+import uuid
 
 from fastapi import APIRouter, Depends, status
 from passlib.context import CryptContext
@@ -62,7 +63,7 @@ async def list_api_keys(
 
 @router.delete("/{key_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def revoke_api_key(
-    key_id: str, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_auth_user)
+    key_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_auth_user)
 ) -> None:
     from fastapi import HTTPException
     from sqlalchemy import select
