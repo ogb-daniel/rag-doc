@@ -22,7 +22,7 @@ class RetrievalService:
 
         try:
             with tracer.start_as_current_span("embedding.embed_query"):
-                query_vector = await embedding_service.embed_query(query)
+                query_vector = await embedding_service.embed_query(query, user_id=user_id)
             start = time.perf_counter()
             with tracer.start_as_current_span("qdrant.vector_search") as qdrant_span:
                 results = qdrant_service.search(query_vector=query_vector, top_k=top_k, user_id=user_id)
