@@ -1,0 +1,43 @@
+{
+  "name": "@raygust/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript/JavaScript SDK for the Raygust Multi-LLM RAG Platform",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/client.test.ts"
+  },
+  "keywords": [
+    "rag",
+    "llm",
+    "ai",
+    "sdk",
+    "raygust",
+    "typescript"
+  ],
+  "author": "Daniel Ogbuike",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0"
+  }
+}
