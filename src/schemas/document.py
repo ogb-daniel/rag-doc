@@ -21,3 +21,8 @@ class DocumentResponse(BaseModel):
 class DocumentListResponse(BaseModel):
     documents: list[DocumentResponse]
     total: int
+
+
+class PurgeVectorsResponse(BaseModel):
+    message: str
+    deleted_documents: int
